@@ -5,17 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lộ Thiên Quán - Nhậu Chất Gò Vấp | Hải Sản & Đồ Nướng</title>
 
-    <!-- Google Fonts -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Font Awesome (Icons) -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
-    <!-- Animate.css -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
@@ -46,6 +43,7 @@
         background-color: var(--light);
         color: var(--dark);
         line-height: 1.6;
+        overflow-x: hidden;
       }
 
       /* --- Header & Nav --- */
@@ -61,6 +59,7 @@
         justify-content: space-between;
         align-items: center;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        transition: 0.3s ease-in-out;
       }
 
       .logo {
@@ -69,6 +68,21 @@
         color: var(--primary);
         text-transform: uppercase;
         letter-spacing: 1px;
+        z-index: 1001; /* Luôn nổi trên menu mobile */
+      }
+
+      /* Nút Hamburger (Ẩn trên Desktop) */
+      .menu-toggle {
+        display: none;
+        color: var(--white);
+        font-size: 1.8rem;
+        cursor: pointer;
+        z-index: 1001;
+        transition: 0.3s;
+      }
+
+      .menu-toggle:hover {
+        color: var(--primary);
       }
 
       nav ul {
@@ -85,6 +99,7 @@
         text-decoration: none;
         font-weight: 500;
         transition: 0.3s;
+        font-size: 1.05rem;
       }
 
       nav ul li a:hover {
@@ -197,6 +212,10 @@
       }
 
       /* --- Menu --- */
+      #menu {
+        background: #fdfdfd;
+      }
+
       .menu-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -233,15 +252,78 @@
         color: #666;
       }
 
+      /* --- Features / Tiện ích --- */
+      #features {
+        background: var(--light);
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-box {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+      }
+
+      .feature-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .feature-box h3 {
+        color: var(--secondary);
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 2px dashed #eee;
+        padding-bottom: 15px;
+      }
+
+      .feature-box h3 i {
+        color: var(--primary);
+        font-size: 1.8rem;
+      }
+
+      .feature-list {
+        list-style: none;
+      }
+
+      .feature-list li {
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+        color: #555;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .feature-list li i {
+        color: #27ae60;
+        font-size: 1rem;
+        margin-top: 3px;
+      }
+
       /* --- Contact & Booking --- */
+      #contact {
+        background: #fff;
+      }
+
       .contact-wrapper {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 50px;
-        background: var(--white);
+        background: var(--light);
         padding: 40px;
         border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
       }
 
       .booking-form input,
@@ -252,6 +334,13 @@
         margin-bottom: 15px;
         border: 1px solid #ddd;
         border-radius: 8px;
+        outline: none;
+      }
+
+      .booking-form input:focus,
+      .booking-form select:focus,
+      .booking-form textarea:focus {
+        border-color: var(--primary);
       }
 
       .btn-submit {
@@ -263,6 +352,11 @@
         cursor: pointer;
         width: 100%;
         font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .btn-submit:hover {
+        background: var(--primary);
       }
 
       .map-frame {
@@ -327,45 +421,85 @@
         }
       }
 
-      /* Responsive */
-      @media (max-width: 768px) {
-        header {
-          flex-direction: column;
-          padding: 10px;
-        }
-        nav ul {
-          margin-top: 10px;
-        }
-        nav ul li {
-          margin: 0 10px;
-        }
-        .hero-content h1 {
-          font-size: 2.5rem;
-        }
+      /* =========================================
+         RESPONSIVE STYLES (ĐIỆN THOẠI & TABLET)
+      ========================================= */
+      @media (max-width: 992px) {
         .contact-wrapper {
           grid-template-columns: 1fr;
         }
+      }
+
+      @media (max-width: 768px) {
+        /* Mobile Header */
+        header {
+          padding: 15px 5%;
+          flex-direction: row; /* Giữ logo và nút hamburger trên 1 hàng */
+        }
+
+        .menu-toggle {
+          display: block; /* Hiện nút hamburger */
+        }
+
+        /* Mobile Menu */
+        nav ul {
+          position: fixed;
+          top: 0;
+          right: -100%; /* Ẩn menu sang phải */
+          width: 70%; /* Độ rộng menu */
+          height: 100vh;
+          background: rgba(26, 26, 26, 0.98);
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          transition: 0.4s ease-in-out;
+          box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+          z-index: 1000;
+        }
+
+        /* Lớp kích hoạt menu trượt ra */
+        nav ul.active {
+          right: 0;
+        }
+
+        nav ul li {
+          margin: 20px 0;
+        }
+
+        nav ul li a {
+          font-size: 1.3rem;
+        }
+
+        /* Các thành phần khác */
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
         section {
           padding: 60px 5%;
+        }
+        .section-title h2 {
+          font-size: 2rem;
         }
       }
     </style>
   </head>
   <body>
-    <!-- Header -->
     <header>
       <div class="logo">Lộ Thiên Quán</div>
+      <div class="menu-toggle" id="mobile-menu">
+        <i class="fas fa-bars"></i>
+      </div>
       <nav>
-        <ul>
+        <ul id="nav-menu">
           <li><a href="#home">Trang chủ</a></li>
           <li><a href="#promotions">Khuyến mãi</a></li>
           <li><a href="#menu">Thực đơn</a></li>
+          <li><a href="#features">Tiện ích</a></li>
           <li><a href="#contact">Liên hệ</a></li>
         </ul>
       </nav>
     </header>
 
-    <!-- Hero -->
     <section id="home">
       <div class="hero-content animate__animated animate__fadeInUp">
         <h1>LỘ THIÊN QUÁN</h1>
@@ -374,7 +508,6 @@
       </div>
     </section>
 
-    <!-- Khuyến mãi -->
     <section id="promotions">
       <div class="section-title">
         <h2>Ưu Đãi Đặc Biệt</h2>
@@ -404,8 +537,7 @@
       </div>
     </section>
 
-    <!-- Menu -->
-    <section id="menu" style="background: #fdfdfd">
+    <section id="menu">
       <div class="section-title">
         <h2>Món Ngon Đặc Sản</h2>
       </div>
@@ -456,20 +588,113 @@
       </div>
     </section>
 
-    <!-- Liên hệ & Map -->
+    <section id="features">
+      <div class="section-title">
+        <h2>Tiện Ích & Dịch Vụ</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-box">
+          <h3><i class="fas fa-store"></i> Không Gian & Phục Vụ</h3>
+          <ul class="feature-list">
+            <li>
+              <i class="fas fa-check-circle"></i> Chỗ ngồi ngoài trời thoáng
+              mát, thư giãn.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Bầu không khí thông thường,
+              thoải mái cho mọi người.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Rất phù hợp và tiện lợi cho
+              khách đi theo nhóm.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Có phòng ăn riêng tư cho khách
+              cần không gian kín đáo.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Nhân viên phục vụ tận tình tại
+              bàn.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Nhà vệ sinh sạch sẽ, đầy đủ
+              tiện nghi.
+            </li>
+          </ul>
+        </div>
+
+        <div class="feature-box">
+          <h3><i class="fas fa-utensils"></i> Ẩm Thực & Đồ Uống</h3>
+          <ul class="feature-list">
+            <li>
+              <i class="fas fa-check-circle"></i> Nổi tiếng với các thực đơn Bữa
+              tối phong phú.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Cung cấp đa dạng: Bữa trưa,
+              Bữa tối, Đồ ăn khuya.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Phục vụ cả món tráng miệng,
+              phần ăn nhỏ và đồ ăn nhanh.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Sở hữu nhiều loại bia ngon, cà
+              phê và các loại đồ uống.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Bộ sưu tập rượu vang, rượu
+              mạnh hảo hạng.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Tùy chọn ăn tại chỗ, đồ ăn
+              mang đi hoặc giao hàng.
+            </li>
+          </ul>
+        </div>
+
+        <div class="feature-box">
+          <h3><i class="fas fa-calendar-check"></i> Đặt Bàn & Thanh Toán</h3>
+          <ul class="feature-list">
+            <li>
+              <i class="fas fa-check-circle"></i> Nhận đặt chỗ trước (Nên đặt
+              trước cho bữa trưa & bữa tối).
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Bãi đỗ xe miễn phí rộng rãi,
+              có nhiều chỗ đỗ xe.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Hỗ trợ đỗ xe miễn phí ngay
+              trên đường tiện lợi.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Thanh toán linh hoạt bằng Thẻ
+              tín dụng, Thẻ ghi nợ.
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Hỗ trợ thanh toán di động một
+              chạm qua NFC.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="section-title">
         <h2>Liên Hệ & Đặt Bàn</h2>
       </div>
       <div class="contact-wrapper">
         <div class="booking-form">
-          <h3>Gửi yêu cầu đặt bàn</h3>
-          <br />
+          <h3 style="margin-bottom: 20px; color: var(--secondary)">
+            Gửi yêu cầu đặt bàn
+          </h3>
           <form id="orderForm">
             <input type="text" placeholder="Họ và tên của bạn" required />
             <input type="tel" placeholder="Số điện thoại" required />
-            <select>
-              <option value="">Số lượng khách</option>
+            <select required>
+              <option value="" disabled selected>Số lượng khách</option>
               <option value="2-4">2 - 4 người</option>
               <option value="5-10">5 - 10 người</option>
               <option value="20+">Tiệc trên 20 người</option>
@@ -483,52 +708,59 @@
         </div>
         <div class="contact-map">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3546.192742453988!2d106.67311227451792!3d10.83650505808373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752986bffe1d7f%3A0xf0df45b64a99122c!2zTOG7mSBUaGnDqm4gUXXDoW4!5e1!3m2!1svi!2s!4v1774795482683!5m2!1svi!2s"
-            width="600"
-            height="450"
-            style="border: 0"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.913306505703!2d106.66699311488566!3d10.817926292293405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529111aa89f9d%3A0xd8f09cc0aa1b27f3!2zMjIyIE5ndXnhu4VuIFbEg24gTMaw4bujbmcsIFBoxrDhu51uZyAxNywgR8ÒvIFbhuqVwLCBUaMOgbmggcGjhu5EgSOG7kyBDaMOtIE1pbmgsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1680000000000!5m2!1svi!2s"
+            class="map-frame"
             allowfullscreen=""
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
           ></iframe>
-          <div style="margin-top: 15px">
-            <p>
-              <strong><i class="fas fa-map-marker-alt"></i> Địa chỉ:</strong>
+          <div style="margin-top: 20px">
+            <p style="margin-bottom: 10px">
+              <strong
+                ><i
+                  class="fas fa-map-marker-alt"
+                  style="color: var(--primary); margin-right: 5px"
+                ></i>
+                Địa chỉ:</strong
+              >
               222 Nguyễn Văn Lượng, P.17, Gò Vấp, TP.HCM
             </p>
             <p>
-              <strong><i class="fas fa-clock"></i> Giờ mở cửa:</strong> 15:00 -
-              00:00 hàng ngày
+              <strong
+                ><i
+                  class="fas fa-clock"
+                  style="color: var(--primary); margin-right: 5px"
+                ></i>
+                Giờ mở cửa:</strong
+              >
+              15:00 - 00:00 hàng ngày
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Footer -->
     <footer>
       <h2 class="logo">Lộ Thiên Quán</h2>
       <p>Hệ thống quán nhậu bình dân - Uy tín - Chất lượng</p>
       <div class="social-links" style="margin: 20px 0">
         <a href="#"><i class="fab fa-facebook"></i></a>
-        <a href="#"><i class="fab fa-zalo"></i></a>
+        <a href="#"><i class="fas fa-comment-dots"></i></a>
         <a href="#"><i class="fab fa-tiktok"></i></a>
       </div>
       <hr style="border: 0.5px solid #333; margin-bottom: 20px" />
       <p style="font-size: 0.8rem; color: #777">
-        &copy; 2026 https://nhatsoft.com. All Rights Reserved.
+        © 2026 https://nhatsoft.com. All Rights Reserved.
       </p>
     </footer>
 
-    <!-- Nút gọi ngay -->
     <a href="tel:0909679796" class="float-btn">
       <i class="fas fa-phone-alt"></i>
     </a>
 
-    <!-- Script -->
     <script>
-      // Hiệu ứng đổi màu Header khi cuộn
-      window.onscroll = function () {
+      // 1. Hiệu ứng đổi màu Header khi cuộn
+      window.addEventListener("scroll", function () {
         const header = document.querySelector("header");
         if (window.pageYOffset > 50) {
           header.style.background = "#000";
@@ -537,9 +769,38 @@
           header.style.background = "rgba(0,0,0,0.9)";
           header.style.padding = "15px 5%";
         }
-      };
+      });
 
-      // Xử lý Form đặt bàn (Demo)
+      // 2. Chức năng Mobile Menu (Hamburger)
+      const mobileMenuBtn = document.getElementById("mobile-menu");
+      const navMenu = document.getElementById("nav-menu");
+      const menuIcon = mobileMenuBtn.querySelector("i");
+      const navLinks = navMenu.querySelectorAll("a");
+
+      // Mở/Đóng menu khi bấm nút 3 gạch
+      mobileMenuBtn.addEventListener("click", function () {
+        navMenu.classList.toggle("active");
+
+        // Đổi icon 3 gạch thành dấu X và ngược lại
+        if (navMenu.classList.contains("active")) {
+          menuIcon.classList.remove("fa-bars");
+          menuIcon.classList.add("fa-times");
+        } else {
+          menuIcon.classList.remove("fa-times");
+          menuIcon.classList.add("fa-bars");
+        }
+      });
+
+      // Tự động đóng menu khi bấm vào một link bất kỳ
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          navMenu.classList.remove("active");
+          menuIcon.classList.remove("fa-times");
+          menuIcon.classList.add("fa-bars");
+        });
+      });
+
+      // 3. Xử lý Form đặt bàn (Demo)
       document.getElementById("orderForm").onsubmit = function (e) {
         e.preventDefault();
         alert(
