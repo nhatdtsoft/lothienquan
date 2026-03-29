@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lộ Thiên Quán - Nhậu Chất Gò Vấp | Hải Sản & Đồ Nướng</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome (Icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Animate.css -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #ff9800; /* Màu cam bia */
+        --secondary: #2c3e50;
+        --accent: #e74c3c;
+        --dark: #1a1a1a;
+        --light: #f4f4f4;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Be Vietnam Pro", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--light);
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      /* --- Header & Nav --- */
+      header {
+        background: rgba(0, 0, 0, 0.9);
+        color: var(--white);
+        padding: 15px 5%;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 25px;
+      }
+
+      nav ul li a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: var(--primary);
+      }
+
+      /* --- Hero Section --- */
+      #home {
+        height: 100vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: var(--white);
+        padding: 0 20px;
+      }
+
+      .hero-content h1 {
+        font-size: 4rem;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        color: var(--primary);
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-content p {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+      }
+
+      .btn-main {
+        background: var(--primary);
+        color: var(--white);
+        padding: 15px 35px;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: bold;
+        font-size: 1.2rem;
+        transition: 0.3s;
+        display: inline-block;
+        box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+      }
+
+      .btn-main:hover {
+        background: var(--white);
+        color: var(--primary);
+        transform: translateY(-3px);
+      }
+
+      /* --- Section Styling --- */
+      section {
+        padding: 80px 10%;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        text-transform: uppercase;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .section-title h2::after {
+        content: "";
+        width: 80px;
+        height: 4px;
+        background: var(--primary);
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /* --- Promotions --- */
+      .promo-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+      }
+
+      .promo-card {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        border-bottom: 5px solid var(--primary);
+        transition: 0.3s;
+      }
+
+      .promo-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .promo-card i {
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      /* --- Menu --- */
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .menu-item {
+        background: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .menu-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+
+      .menu-item:hover img {
+        transform: scale(1.1);
+      }
+
+      .menu-info {
+        padding: 20px;
+      }
+      .menu-info h3 {
+        margin-bottom: 10px;
+        color: var(--secondary);
+      }
+      .menu-info p {
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      /* --- Contact & Booking --- */
+      .contact-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        background: var(--white);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .booking-form input,
+      .booking-form select,
+      .booking-form textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+
+      .btn-submit {
+        background: var(--secondary);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        font-weight: bold;
+      }
+
+      .map-frame {
+        width: 100%;
+        height: 100%;
+        min-height: 300px;
+        border-radius: 10px;
+        border: none;
+      }
+
+      /* --- Footer --- */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 50px 10% 20px;
+        text-align: center;
+      }
+
+      .social-links a {
+        color: white;
+        font-size: 1.5rem;
+        margin: 0 15px;
+        transition: 0.3s;
+      }
+
+      .social-links a:hover {
+        color: var(--primary);
+      }
+
+      /* --- Floating Button --- */
+      .float-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #27ae60;
+        color: white;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        animation: pulse 2s infinite;
+        text-decoration: none;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7);
+        }
+        70% {
+          transform: scale(1.1);
+          box-shadow: 0 0 0 15px rgba(39, 174, 96, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(39, 174, 96, 0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          padding: 10px;
+        }
+        nav ul {
+          margin-top: 10px;
+        }
+        nav ul li {
+          margin: 0 10px;
+        }
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+        .contact-wrapper {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 60px 5%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo">Lộ Thiên Quán</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Trang chủ</a></li>
+          <li><a href="#promotions">Khuyến mãi</a></li>
+          <li><a href="#menu">Thực đơn</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home">
+      <div class="hero-content animate__animated animate__fadeInUp">
+        <h1>LỘ THIÊN QUÁN</h1>
+        <p>Nhậu Xuyên Đêm - Gió Trời Cực Chill</p>
+        <a href="#contact" class="btn-main">ĐẶT BÀN NGAY</a>
+      </div>
+    </section>
+
+    <!-- Khuyến mãi -->
+    <section id="promotions">
+      <div class="section-title">
+        <h2>Ưu Đãi Đặc Biệt</h2>
+      </div>
+      <div class="promo-container">
+        <div class="promo-card">
+          <i class="fas fa-birthday-cake"></i>
+          <h3>Tiệc Sinh Nhật</h3>
+          <p>
+            Giảm ngay 15% hóa đơn & Tặng gói trang trí bong bóng cho nhóm trên
+            10 khách.
+          </p>
+        </div>
+        <div class="promo-card">
+          <i class="fas fa-beer"></i>
+          <h3>Giờ Vàng Giá Sốc</h3>
+          <p>Từ 15h00 - 17h30: Đồng giá bia sài gòn chỉ 1X.000đ/chai.</p>
+        </div>
+        <div class="promo-card">
+          <i class="fas fa-camera"></i>
+          <h3>Check-in Nhận Quà</h3>
+          <p>
+            Chụp ảnh & Check-in tại quán tặng ngay 1 đĩa trái cây hoặc khoai tây
+            chiên.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" style="background: #fdfdfd">
+      <div class="section-title">
+        <h2>Món Ngon Đặc Sản</h2>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <img
+            src="https://images.unsplash.com/photo-1599487488170-d11ec9c173f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            alt="Món nướng"
+          />
+          <div class="menu-info">
+            <h3>Sườn Bẹ Nướng Lu</h3>
+            <p>Sườn bẹ tẩm ướp sốt độc quyền, nướng vàng thơm nức mũi.</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img
+            src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            alt="Hải sản"
+          />
+          <div class="menu-info">
+            <h3>Hải Sản Tươi Sống</h3>
+            <p>
+              Tôm, cua, ghẹ bắt tại hồ. Chế biến đủ món rang muối, hấp, cháy
+              tỏi.
+            </p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img
+            src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            alt="Lẩu"
+          />
+          <div class="menu-info">
+            <h3>Lẩu Thái Hải Sản</h3>
+            <p>Nước lẩu chua cay đậm đà, ăn kèm rau tươi sạch mỗi ngày.</p>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img
+            src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            alt="Ốc"
+          />
+          <div class="menu-info">
+            <h3>Ốc Hương Trứng Muối</h3>
+            <p>Ốc hương giòn ngọt quyện cùng sốt trứng muối béo ngậy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liên hệ & Map -->
+    <section id="contact">
+      <div class="section-title">
+        <h2>Liên Hệ & Đặt Bàn</h2>
+      </div>
+      <div class="contact-wrapper">
+        <div class="booking-form">
+          <h3>Gửi yêu cầu đặt bàn</h3>
+          <br />
+          <form id="orderForm">
+            <input type="text" placeholder="Họ và tên của bạn" required />
+            <input type="tel" placeholder="Số điện thoại" required />
+            <select>
+              <option value="">Số lượng khách</option>
+              <option value="2-4">2 - 4 người</option>
+              <option value="5-10">5 - 10 người</option>
+              <option value="20+">Tiệc trên 20 người</option>
+            </select>
+            <textarea
+              rows="4"
+              placeholder="Lời nhắn (ví dụ: đặt tiệc sinh nhật, bàn ngoài trời...)"
+            ></textarea>
+            <button type="submit" class="btn-submit">GỬI YÊU CẦU</button>
+          </form>
+        </div>
+        <div class="contact-map">
+          <iframe
+            class="map-frame"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d3918.73037233767!2d106.6731123!3d10.8365051!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752986bffe1d7f%3A0xf0df45b64a99122c!2zTOG7mSBUaGnDqm4gUXXDoW4!5e0!3m2!1svi!2s!4v1711200000000!5m2!1svi!2s"
+            allowfullscreen=""
+            loading="lazy"
+          ></iframe>
+          <div style="margin-top: 15px">
+            <p>
+              <strong><i class="fas fa-map-marker-alt"></i> Địa chỉ:</strong>
+              222 Nguyễn Văn Lượng, P.17, Gò Vấp, TP.HCM
+            </p>
+            <p>
+              <strong><i class="fas fa-clock"></i> Giờ mở cửa:</strong> 15:00 -
+              00:00 hàng ngày
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <h2 class="logo">Lộ Thiên Quán</h2>
+      <p>Hệ thống quán nhậu bình dân - Uy tín - Chất lượng</p>
+      <div class="social-links" style="margin: 20px 0">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-zalo"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+      <hr style="border: 0.5px solid #333; margin-bottom: 20px" />
+      <p style="font-size: 0.8rem; color: #777">
+        &copy; 2024 Lộ Thiên Quán. All Rights Reserved.
+      </p>
+    </footer>
+
+    <!-- Nút gọi ngay -->
+    <a href="tel:0909679796" class="float-btn">
+      <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- Script -->
+    <script>
+      // Hiệu ứng đổi màu Header khi cuộn
+      window.onscroll = function () {
+        const header = document.querySelector("header");
+        if (window.pageYOffset > 50) {
+          header.style.background = "#000";
+          header.style.padding = "10px 5%";
+        } else {
+          header.style.background = "rgba(0,0,0,0.9)";
+          header.style.padding = "15px 5%";
+        }
+      };
+
+      // Xử lý Form đặt bàn (Demo)
+      document.getElementById("orderForm").onsubmit = function (e) {
+        e.preventDefault();
+        alert(
+          "Cảm ơn bạn! Lộ Thiên Quán đã nhận được yêu cầu đặt bàn. Chúng tôi sẽ gọi lại xác nhận ngay trong ít phút.",
+        );
+        this.reset();
+      };
+    </script>
+  </body>
+</html>
